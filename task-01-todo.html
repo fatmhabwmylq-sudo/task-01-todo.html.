@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<!-- الاسم: فاطمه حاتم أبو معيلق | الرقم الجامعي: 2320233447 | البريد الإلكتروني: fatmhabwmylq@gmail.com -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قائمة مهامي</title>
+  <style>
+    :root {
+      --bg-top: #10213e;
+      --bg-bottom: #0b1528;
+      --card: #162642;
+      --border: #2a3f66;
+      --text: #f3f6fc;
+      --muted: #9fb0cc;
+      --accent: #facc15;
+      --accent-text: #111827;
+      --danger-border: #7f3b49;
+      --danger-text: #f59aa8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 48px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - 96px);
+    }
+
+    h1 {
+      color: var(--accent);
+      font-size: 2.2rem;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .input-row input {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .input-row input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-add {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      padding: 0 24px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-clear {
+      background: transparent;
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: right;
+    }
+
+    .task-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .task-item.completed .task-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .btn-delete {
+      background: transparent;
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      color: var(--muted);
+      padding: 36px 12px;
+      display: none;
+    }
+
+    .empty-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #e5e7eb;
+      color: #16a34a;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .student-footer {
+      margin-top: auto;
+      padding-top: 28px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+
+    .student-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>قائمة مهامي</h1>
+    <p class="subtitle">كن منظماً ومنتجاً</p>
+
+    <form id="todo-form" class="input-row">
+      <input
+        id="todo-input"
+        type="text"
+        placeholder="ما المهمة التي تريد إنجازها؟"
+        autocomplete="off"
+      />
+      <button type="submit" class="btn-add">إضافة</button>
+    </form>
+
+    <div class="controls">
+      <div class="filters">
+        <button type="button" class="filter-btn active" data-filter="all">الكل</button>
+        <button type="button" class="filter-btn" data-filter="active">النشطة</button>
+        <button type="button" class="filter-btn" data-filter="completed">المكتملة</button>
+      </div>
+      <button type="button" id="clear-completed" class="btn-clear">حذف المكتملة</button>
+    </div>
+
+    <ul id="todo-list" class="task-list"></ul>
+
+    <div id="empty-state" class="empty-state">
+      <div class="empty-icon">✓</div>
+      <p>لا توجد مهام بعد! أضف مهمة من الأعلى.</p>
+    </div>
+
+    <footer class="student-footer">
+      <p>إعداد الطالبة: فاطمه حاتم أبو معيلق | الرقم الجامعي: 2320233447</p>
+      <p><a href="mailto:fatmhabwmylq@gmail.com">fatmhabwmylq@gmail.com</a></p>
+    </footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("todo-form");
+    const input = document.getElementById("todo-input");
+    const list = document.getElementById("todo-list");
+    const emptyState = document.getElementById("empty-state");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const clearCompletedBtn = document.getElementById("clear-completed");
+
+    let tasks = JSON.parse(localStorage.getItem("my_tasks_v1") || "[]");
+    let currentFilter = "all";
+
+    function saveTasks() {
+      localStorage.setItem("my_tasks_v1", JSON.stringify(tasks));
+    }
+
+    function renderTasks() {
+      list.innerHTML = "";
+
+      const filtered = tasks.filter((task) => {
+        if (currentFilter === "active") return !task.completed;
+        if (currentFilter === "completed") return task.completed;
+        return true;
+      });
+
+      emptyState.style.display = filtered.length === 0 ? "block" : "none";
+
+      filtered.forEach((task) => {
+        const li = document.createElement("li");
+        li.className = `task-item${task.completed ? " completed" : ""}`;
+
+        const left = document.createElement("div");
+        left.className = "task-left";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.completed;
+        checkbox.addEventListener("change", () => {
+          task.completed = checkbox.checked;
+          saveTasks();
+          renderTasks();
+        });
+
+        const span = document.createElement("span");
+        span.className = "task-text";
+        span.textContent = task.text;
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "btn-delete";
+        deleteBtn.textContent = "حذف";
+        deleteBtn.addEventListener("click", () => {
+          tasks = tasks.filter((item) => item.id !== task.id);
+          saveTasks();
+          renderTasks();
+        });
+
+        left.append(checkbox, span);
+        li.append(left, deleteBtn);
+        list.appendChild(li);
+      });
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      tasks.unshift({
+        id: Date.now(),
+        text,
+        completed: false
+      });
+
+      input.value = "";
+      saveTasks();
+      renderTasks();
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderTasks();
+      });
+    });
+
+    clearCompletedBtn.addEventListener("click", () => {
+      tasks = tasks.filter((task) => !task.completed);
+      saveTasks();
+      renderTasks();
+    });
+
+    renderTasks();
+  </script>
+</body>
+</html>
